@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashish Kumar — Senior E-Commerce Growth Executive</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #1a1a18;
+    --muted: #5c5c58;
+    --subtle: #9a9992;
+    --accent: #c8602a;
+    --accent-light: #f5ede6;
+    --surface: #f9f8f5;
+    --white: #ffffff;
+    --border: rgba(26,26,24,0.10);
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(249,248,245,0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw; height: 56px;
+  }
+  .nav-logo { font-family: var(--serif); font-size: 18px; letter-spacing: 0.02em; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* SECTIONS */
+  .section-wrap { max-width: 1100px; margin: 0 auto; padding: 5rem 5vw; }
+  .section-label {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::before { content: ''; width: 16px; height: 1.5px; background: var(--accent); display: block; }
+  h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; line-height: 1.2; margin-bottom: 2.5rem; }
+  .divider { border: none; border-top: 1px solid var(--border); max-width: 1100px; margin: 0 auto; }
+
+  /* HERO */
+  .hero {
+    min-height: 88vh;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    gap: 4rem; padding: 6rem 5vw 4rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 24px; height: 1.5px; background: var(--accent); }
+  h1 {
+    font-family: var(--serif); font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 700; line-height: 1.15; margin-bottom: 1.5rem; color: var(--ink);
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero-desc { font-size: 16px; color: var(--muted); max-width: 440px; margin-bottom: 2.5rem; line-height: 1.8; }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px; border-radius: 4px; font-size: 14px; font-weight: 500;
+    text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; font-family: var(--sans);
+  }
+  .btn-primary { background: var(--accent); color: var(--white); }
+  .btn-primary:hover { background: #b0521f; transform: translateY(-1px); }
+  .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--ink); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* HERO CARD */
+  .hero-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 16px;
+    padding: 2rem; position: relative; overflow: hidden;
+  }
+  .hero-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--accent), #e8a07a);
+  }
+  .avatar-ring {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--accent-light); border: 3px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 26px; color: var(--accent); font-weight: 700;
+    margin-bottom: 1.25rem;
+  }
+  .hero-card h3 { font-family: var(--serif); font-size: 18px; margin-bottom: 4px; }
+  .hero-card .role { font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 1.25rem; }
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 1.5rem; }
+  .stat-box { background: var(--surface); border-radius: 10px; padding: 14px; border: 1px solid var(--border); }
+  .stat-box .num { font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--ink); line-height: 1; }
+  .stat-box .label { font-size: 11px; color: var(--subtle); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1.25rem; }
+  .tag { font-size: 11px; padding: 4px 10px; border-radius: 20px; font-weight: 500; background: var(--accent-light); color: var(--accent); }
+
+  /* EXPERTISE */
+  .expertise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .expertise-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.5rem; transition: all 0.25s;
+  }
+  .expertise-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(200,96,42,0.08); }
+  .exp-icon { width: 44px; height: 44px; background: var(--accent-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 1rem; }
+  .expertise-card h4 { font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+  .expertise-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* MARKETPLACES */
+  .mp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+  .mp-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; text-align: center; transition: all 0.2s; }
+  .mp-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .mp-name { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .mp-regions { font-size: 11px; color: var(--subtle); }
+  .mp-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin: 0 auto 10px; }
+
+  /* EXPERIENCE TIMELINE */
+  .timeline { position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 20px; top: 8px; bottom: 8px; width: 1.5px; background: var(--border); }
+  .tl-item { display: flex; gap: 2rem; margin-bottom: 2.5rem; position: relative; }
+  .tl-dot { flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%; background: var(--white); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 16px; position: relative; z-index: 1; transition: all 0.2s; }
+  .tl-item:hover .tl-dot { border-color: var(--accent); background: var(--accent-light); }
+  .tl-body { flex: 1; padding-top: 8px; }
+  .tl-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+  .tl-co { font-weight: 500; font-size: 15px; }
+  .tl-date { font-size: 12px; color: var(--subtle); padding: 3px 10px; background: var(--surface); border-radius: 20px; border: 1px solid var(--border); }
+  .tl-role { font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 8px; }
+  .tl-body ul { list-style: none; }
+  .tl-body li { font-size: 13px; color: var(--muted); padding: 3px 0 3px 16px; position: relative; }
+  .tl-body li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 11px; top: 5px; }
+
+  /* SKILLS */
+  .skills-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .skill-group h4 { font-size: 13px; font-weight: 500; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+  .skill-bar { margin-bottom: 12px; }
+  .skill-bar-top { display: flex; justify-content: space-between; margin-bottom: 5px; }
+  .skill-bar-top span { font-size: 13px; color: var(--muted); }
+  .skill-bar-top strong { font-size: 13px; color: var(--ink); font-weight: 500; }
+  .bar-track { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 2px; background: var(--accent); width: 0; transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
+
+  /* CASE STUDIES */
+  .case-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 16px;
+    margin-bottom: 2rem; overflow: hidden; transition: box-shadow 0.2s;
+  }
+  .case-card:hover { box-shadow: 0 8px 32px rgba(200,96,42,0.07); }
+  .case-header { display: flex; align-items: flex-start; gap: 1.25rem; padding: 1.75rem 1.75rem 1.25rem; border-bottom: 1px solid var(--border); }
+  .case-num { flex-shrink: 0; width: 40px; height: 40px; border-radius: 10px; background: var(--accent-light); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--accent); }
+  .case-header-text { flex: 1; }
+  .case-tag { display: inline-block; font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; background: var(--accent-light); color: var(--accent); letter-spacing: 0.05em; margin-bottom: 6px; }
+  .case-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; line-height: 1.3; margin-bottom: 4px; }
+  .case-context { font-size: 13px; color: var(--subtle); }
+  .case-body { padding: 1.5rem 1.75rem; }
+  .metrics-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .metric { flex: 1; min-width: 110px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .metric.highlight { background: var(--accent-light); border-color: rgba(200,96,42,0.2); }
+  .metric-val { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; color: var(--ink); line-height: 1; }
+  .metric.highlight .metric-val { color: var(--accent); }
+  .metric-label { font-size: 11px; color: var(--subtle); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
+  .par-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+  .par-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .par-label::before { content: ''; width: 12px; height: 1.5px; background: var(--accent); display: block; }
+  .par-col p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .par-col ul { list-style: none; }
+  .par-col li { font-size: 13px; color: var(--muted); padding: 2px 0 2px 14px; position: relative; }
+  .par-col li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 11px; top: 4px; }
+  .insight-box { background: var(--surface); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 12px 16px; margin-top: 1rem; }
+  .insight-box p { font-size: 13px; color: var(--muted); }
+  .insight-box strong { color: var(--ink); font-weight: 500; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+  .contact-info h3 { font-family: var(--serif); font-size: 1.6rem; margin-bottom: 1rem; }
+  .contact-info p { color: var(--muted); font-size: 14px; margin-bottom: 1.5rem; }
+  .contact-link { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-size: 14px; padding: 10px 0; border-bottom: 1px solid var(--border); transition: color 0.2s; }
+  .contact-link:hover { color: var(--accent); }
+  .contact-link-icon { width: 32px; height: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .contact-card { background: var(--accent); border-radius: 16px; padding: 2.5rem; color: var(--white); }
+  .contact-card h4 { font-family: var(--serif); font-size: 1.3rem; margin-bottom: 0.75rem; }
+  .contact-card p { font-size: 14px; opacity: 0.85; margin-bottom: 1.5rem; line-height: 1.7; }
+  .btn-white { background: var(--white); color: var(--accent); }
+  .btn-white:hover { background: #f0ece8; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 2rem 5vw; display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto; font-size: 13px; color: var(--subtle); }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; padding-top: 3rem; min-height: auto; }
+    .contact-grid, .skills-wrap { grid-template-columns: 1fr; }
+    .par-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .case-header { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Ashish Kumar</a>
+  <ul class="nav-links">
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#cases">Case Studies</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Senior E-Commerce Executive · 10+ Years</div>
+    <h1>Scaling brands<br>across <em>global</em><br>marketplaces</h1>
+    <p class="hero-desc">A decade driving marketplace growth across Amazon, Flipkart, Noon & Shopify — spanning India, UK, EU, USA, UAE, and Australia. Dual expertise in backend operations and frontend growth strategy.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#contact">Get in Touch</a>
+      <a class="btn btn-outline" href="#cases">View Case Studies</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="avatar-ring">AK</div>
+    <h3>Ashish Kumar</h3>
+    <div class="role">Senior Marketplace Manager · E-Commerce Lead</div>
+    <div class="tag-row">
+      <span class="tag">Amazon Seller Central</span>
+      <span class="tag">Amazon Vendor Central</span>
+      <span class="tag">FBA</span>
+      <span class="tag">PPC & Ads</span>
+      <span class="tag">Helium 10</span>
+      <span class="tag">Shopify</span>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="num">10+</div><div class="label">Years Experience</div></div>
+      <div class="stat-box"><div class="num">6</div><div class="label">Global Regions</div></div>
+      <div class="stat-box"><div class="num">€126K</div><div class="label">Revenue Recovered</div></div>
+      <div class="stat-box"><div class="num">3.33x</div><div class="label">ROAS Delivered</div></div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- EXPERTISE -->
+<section id="expertise" class="section-wrap">
+  <div class="section-label">Core Expertise</div>
+  <h2>Where I create impact</h2>
+  <div class="expertise-grid">
+    <div class="expertise-card">
+      <div class="exp-icon">📦</div>
+      <h4>Marketplace Operations</h4>
+      <p>End-to-end management of Amazon Seller & Vendor Central, Flipkart, Noon — catalog, FBA/ASN compliance, inventory, and Buy Box strategy.</p>
+    </div>
+    <div class="expertise-card">
+      <div class="exp-icon">📈</div>
+      <h4>PPC & Growth Ads</h4>
+      <p>Full-funnel Amazon PPC strategy — Sponsored Products, Brands, Display. ACOS/TACOS optimization, bid management, and campaign scaling.</p>
+    </div>
+    <div class="expertise-card">
+      <div class="exp-icon">🌍</div>
+      <h4>International Expansion</h4>
+      <p>Led cross-border launch strategy across UK, EU, USA, Australia, and UAE — from product localization to logistics and compliance.</p>
+    </div>
+    <div class="expertise-card">
+      <div class="exp-icon">📊</div>
+      <h4>Analytics & Forecasting</h4>
+      <p>Inventory forecasting, BSR tracking, contribution margin analysis, and dead stock identification using dashboards and automation scripts.</p>
+    </div>
+    <div class="expertise-card">
+      <div class="exp-icon">🎨</div>
+      <h4>Brand & Content</h4>
+      <p>A+ Content creation, listing optimisation, storefront design, and catalog management to maximise conversion and brand presence.</p>
+    </div>
+    <div class="expertise-card">
+      <div class="exp-icon">⚙️</div>
+      <h4>Automation & Tools</h4>
+      <p>Built Google Apps Script workflows, Sheets dashboards, and AI-powered automation systems to streamline inventory management and reporting at scale.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- MARKETPLACES -->
+<section class="section-wrap">
+  <div class="section-label">Platforms</div>
+  <h2>Marketplaces I've mastered</h2>
+  <div class="mp-grid">
+    <div class="mp-card"><div class="mp-dot"></div><div class="mp-name">Amazon</div><div class="mp-regions">IN · UK · EU · US · AU · UAE</div></div>
+    <div class="mp-card"><div class="mp-dot"></div><div class="mp-name">Amazon Vendor</div><div class="mp-regions">1P · ASN · EDI</div></div>
+    <div class="mp-card"><div class="mp-dot"></div><div class="mp-name">Flipkart</div><div class="mp-regions">India</div></div>
+    <div class="mp-card"><div class="mp-dot"></div><div class="mp-name">Noon</div><div class="mp-regions">UAE · KSA · Egypt</div></div>
+    <div class="mp-card"><div class="mp-dot"></div><div class="mp-name">Shopify</div><div class="mp-regions">DTC · Storefront</div></div>
+    <div class="mp-card"><div class="mp-dot"></div><div class="mp-name">Blinkit</div><div class="mp-regions">Quick Commerce</div></div>
+    <div class="mp-card"><div class="mp-dot"></div><div class="mp-name">Swiggy Instamart</div><div class="mp-regions">Quick Commerce</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section-wrap">
+  <div class="section-label">Career</div>
+  <h2>Professional experience</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot">🏢</div>
+      <div class="tl-body">
+        <div class="tl-meta"><span class="tl-co">Shop Culture</span><span class="tl-date">Current</span></div>
+        <div class="tl-role">Senior Marketplace Manager · E-Commerce Accelerator</div>
+        <ul>
+          <li>Led brand strategy & marketplace operations for multiple brands across Amazon, Flipkart & Noon</li>
+          <li>Recovered €126,890 in Amazon UK chargebacks and shortage disputes through systematic dispute management</li>
+          <li>Built AI-powered Google Apps Script inventory dashboard replacing manual Excel VBA workflows</li>
+          <li>Drove international expansion across UK, EU, USA, Australia & UAE marketplaces</li>
+          <li>Achieved 3.33x ROAS on Swiggy Instamart within a strict budget constraint over 6 months</li>
+          <li>Created warehouse SOPs for FBA inbound and receiving operations</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🏗️</div>
+      <div class="tl-body">
+        <div class="tl-meta"><span class="tl-co">Italix Designs</span></div>
+        <div class="tl-role">E-Commerce Manager</div>
+        <ul>
+          <li>Managed catalog, FBA compliance, and inventory forecasting operations</li>
+          <li>Developed listing optimisation and A+ Content strategy to drive conversion</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🔬</div>
+      <div class="tl-body">
+        <div class="tl-meta"><span class="tl-co">Genix Specialities</span></div>
+        <div class="tl-role">Marketplace Operations Lead</div>
+        <ul>
+          <li>Oversaw Amazon Seller Central operations with focus on Buy Box and BSR improvement</li>
+          <li>Implemented inventory management systems and dead stock reduction strategies</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🚀</div>
+      <div class="tl-body">
+        <div class="tl-meta"><span class="tl-co">Ek Do Dhai</span></div>
+        <div class="tl-role">E-Commerce Executive</div>
+        <ul>
+          <li>Supported marketplace operations, PPC advertising, and catalog management</li>
+          <li>Built foundational expertise in Amazon ecosystem and multi-channel selling</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CASE STUDIES -->
+<section id="cases" class="section-wrap">
+  <div class="section-label">Proof of Work</div>
+  <h2>Case studies</h2>
+
+  <!-- CASE 1 -->
+  <div class="case-card">
+    <div class="case-header">
+      <div class="case-num">01</div>
+      <div class="case-header-text">
+        <div class="case-tag">Amazon UK · Vendor Central · Finance Recovery</div>
+        <div class="case-title">€126,890 Recovered in Amazon Chargebacks & Shortage Disputes</div>
+        <div class="case-context">Client: UK Brand on Amazon Vendor Central · April 2025 – Present</div>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="metrics-row">
+        <div class="metric highlight"><div class="metric-val">€126,890</div><div class="metric-label">Total Recovered</div></div>
+        <div class="metric"><div class="metric-val">54.8%</div><div class="metric-label">Chargeback Reversal Rate</div></div>
+        <div class="metric"><div class="metric-val">60%</div><div class="metric-label">Shortage Reversal Rate</div></div>
+        <div class="metric"><div class="metric-val">12+</div><div class="metric-label">Months, Ongoing</div></div>
+      </div>
+      <div class="par-grid">
+        <div class="par-col">
+          <div class="par-label">Problem</div>
+          <p>The client was absorbing significant financial losses from Amazon UK raising chargebacks and shortage claims — a common but costly issue for Vendor Central brands. Most of these were being written off without dispute.</p>
+        </div>
+        <div class="par-col">
+          <div class="par-label">Action</div>
+          <ul>
+            <li>Audited all open chargebacks and shortage claims systematically</li>
+            <li>Built a dispute tracking process with evidence documentation</li>
+            <li>Raised and escalated disputes with POD, ASN, and delivery proof</li>
+            <li>Maintained ongoing follow-up cadence with Amazon Vendor Support</li>
+          </ul>
+        </div>
+        <div class="par-col">
+          <div class="par-label">Result</div>
+          <ul>
+            <li>€37,246 recovered from €67,924 in chargebacks (54.8%)</li>
+            <li>€89,643 recovered from €149,417 in shortage claims (60%)</li>
+            <li>€126,890 total recovery — money the client had largely written off</li>
+            <li>Process now running as an ongoing recovery system</li>
+          </ul>
+        </div>
+      </div>
+      <div class="insight-box">
+        <p><strong>Why this matters:</strong> Most Vendor Central brands don't dispute aggressively — they lack the process and persistence. Building a systematic, evidence-backed dispute workflow turned a passive loss into a six-figure recovery.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 2 -->
+  <div class="case-card">
+    <div class="case-header">
+      <div class="case-num">02</div>
+      <div class="case-header-text">
+        <div class="case-tag">Swiggy Instamart · Quick Commerce · Paid Ads</div>
+        <div class="case-title">3.33x ROAS on Swiggy Ads with a Constrained Budget</div>
+        <div class="case-context">Client: FMCG Brand · 6 Months</div>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="metrics-row">
+        <div class="metric highlight"><div class="metric-val">3.33x</div><div class="metric-label">ROAS Achieved</div></div>
+        <div class="metric"><div class="metric-val">₹3L</div><div class="metric-label">Total Ad Spend</div></div>
+        <div class="metric"><div class="metric-val">₹10L</div><div class="metric-label">Revenue Generated</div></div>
+        <div class="metric"><div class="metric-val">6 mo</div><div class="metric-label">Campaign Duration</div></div>
+      </div>
+      <div class="par-grid">
+        <div class="par-col">
+          <div class="par-label">Problem</div>
+          <p>The brand wanted to grow on Swiggy Instamart but was highly cost-conscious — unwilling to invest heavily in ads. The challenge was driving meaningful sales without burning budget on unprofitable placements.</p>
+        </div>
+        <div class="par-col">
+          <div class="par-label">Action</div>
+          <ul>
+            <li>Focused spend on high-intent, high-converting SKUs only</li>
+            <li>Continuously monitored and pruned underperforming keywords</li>
+            <li>Allocated budget toward peak demand windows</li>
+            <li>Kept tight ROAS targets as the primary success metric</li>
+          </ul>
+        </div>
+        <div class="par-col">
+          <div class="par-label">Result</div>
+          <ul>
+            <li>₹10,00,000 in sales from just ₹3,00,000 in ad spend</li>
+            <li>Sustained 3.33x ROAS over 6 months — consistently profitable</li>
+            <li>Brand grew platform presence without exceeding budget comfort</li>
+          </ul>
+        </div>
+      </div>
+      <div class="insight-box">
+        <p><strong>Why this matters:</strong> Anyone can drive sales with unlimited budget. Achieving 3.33x ROAS under a strict spend constraint requires discipline, smart allocation, and constant optimisation — a harder skill to demonstrate.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 3 -->
+  <div class="case-card">
+    <div class="case-header">
+      <div class="case-num">03</div>
+      <div class="case-header-text">
+        <div class="case-tag">Amazon · Listing Optimisation · Content Strategy</div>
+        <div class="case-title">ASIN Content & Image Benchmarking Across Multiple Brands</div>
+        <div class="case-context">Shop Culture · Multiple Client Brands</div>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="par-grid">
+        <div class="par-col">
+          <div class="par-label">Problem</div>
+          <p>Multiple brands had listings that were outdated, inconsistent, or underperforming relative to competitors — losing conversion due to weak visuals, poor keyword coverage, and unoptimised copy.</p>
+        </div>
+        <div class="par-col">
+          <div class="par-label">Action</div>
+          <ul>
+            <li>Benchmarked top-performing competitor images and content for each ASIN</li>
+            <li>Conducted keyword research using Helium 10 to identify ranking gaps</li>
+            <li>Rewrote titles, bullets, and backend keywords for search relevance</li>
+            <li>Guided creative teams on image briefs aligned to what converts</li>
+            <li>Built and published A+ Content across multiple brand storefronts</li>
+          </ul>
+        </div>
+        <div class="par-col">
+          <div class="par-label">Result</div>
+          <ul>
+            <li>Improved listing quality scores and organic keyword rankings</li>
+            <li>Stronger click-through and conversion from optimised main images</li>
+            <li>Consistent brand presentation across multiple ASINs and storefronts</li>
+            <li>Content framework reusable across new product launches</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 4 -->
+  <div class="case-card">
+    <div class="case-header">
+      <div class="case-num">04</div>
+      <div class="case-header-text">
+        <div class="case-tag">Operations · Process Design · Warehouse</div>
+        <div class="case-title">Warehouse SOPs for FBA Inbound & Receiving Operations</div>
+        <div class="case-context">Shop Culture · Warehousing Team</div>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="par-grid">
+        <div class="par-col">
+          <div class="par-label">Problem</div>
+          <p>Warehouse staff lacked standardised processes for FBA inbound preparation — leading to errors, compliance issues with Amazon's receiving requirements, and inconsistent execution across shipments.</p>
+        </div>
+        <div class="par-col">
+          <div class="par-label">Action</div>
+          <ul>
+            <li>Mapped existing inbound and receiving workflows end-to-end</li>
+            <li>Documented 2–3 detailed SOPs covering labelling, carton prep, and ASN creation</li>
+            <li>Translated Amazon compliance requirements into simple staff-facing steps</li>
+            <li>Trained warehouse team on new processes</li>
+          </ul>
+        </div>
+        <div class="par-col">
+          <div class="par-label">Result</div>
+          <ul>
+            <li>Reduced inbound errors and FBA compliance rejections</li>
+            <li>Faster onboarding of new warehouse staff with documented reference</li>
+            <li>Consistent execution across all FBA shipments regardless of who prepared them</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 5 -->
+  <div class="case-card">
+    <div class="case-header">
+      <div class="case-num">05</div>
+      <div class="case-header-text">
+        <div class="case-tag">Automation · Google Apps Script · AI · Analytics</div>
+        <div class="case-title">AI-Powered Inventory & Sales Dashboard Built from Scratch</div>
+        <div class="case-context">Shop Culture · Internal Operations Tool</div>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="metrics-row">
+        <div class="metric highlight"><div class="metric-val">Auto</div><div class="metric-label">Daily Reporting</div></div>
+        <div class="metric"><div class="metric-val">Zero</div><div class="metric-label">Manual Updates Needed</div></div>
+        <div class="metric"><div class="metric-val">Live</div><div class="metric-label">Sales Drop Alerts</div></div>
+      </div>
+      <div class="par-grid">
+        <div class="par-col">
+          <div class="par-label">Problem</div>
+          <p>Daily performance tracking — inventory levels, sales velocity, and stock health — was done manually. There was no centralised view, and issues like dead stock or sudden sales drops went unnoticed until too late.</p>
+        </div>
+        <div class="par-col">
+          <div class="par-label">Action</div>
+          <ul>
+            <li>Built a fully automated workflow using Google Apps Script and AI assistance</li>
+            <li>Connected to Amazon CSV exports to auto-populate a master Google Sheets dashboard</li>
+            <li>Programmed logic to flag dead stock, sales drops, and inventory risks automatically</li>
+            <li>Replaced existing manual Excel VBA macro with a more scalable system</li>
+          </ul>
+        </div>
+        <div class="par-col">
+          <div class="par-label">Result</div>
+          <ul>
+            <li>Eliminated daily manual reporting — dashboard updates itself</li>
+            <li>Sales drops and dead stock flagged proactively before escalation</li>
+            <li>Entire operation visible in one live document at all times</li>
+            <li>Demonstrates an automation-first mindset beyond the job description</li>
+          </ul>
+        </div>
+      </div>
+      <div class="insight-box">
+        <p><strong>Why this matters:</strong> Building this went beyond the job description — it shows an initiative-driven, systems-thinking approach that scales. An e-commerce leader who can automate their own operations is significantly more valuable than one who can't.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills" class="section-wrap">
+  <div class="section-label">Skills</div>
+  <h2>Technical proficiency</h2>
+  <div class="skills-wrap">
+    <div class="skill-group">
+      <h4>Marketplace & Operations</h4>
+      <div class="skill-bar"><div class="skill-bar-top"><strong>Amazon Seller Central</strong><span>Expert</span></div><div class="bar-track"><div class="bar-fill" data-w="96"></div></div></div>
+      <div class="skill-bar"><div class="skill-bar-top"><strong>Amazon Vendor Central</strong><span>Advanced</span></div><div class="bar-track"><div class="bar-fill" data-w="88"></div></div></div>
+      <div class="skill-bar"><div class="skill-bar-top"><strong>FBA / Inventory Mgmt</strong><span>Expert</span></div><div class="bar-track"><div class="bar-fill" data-w="94"></div></div></div>
+      <div class="skill-bar"><div class="skill-bar-top"><strong>Flipkart / Noon</strong><span>Advanced</span></div><div class="bar-track"><div class="bar-fill" data-w="82"></div></div></div>
+      <div class="skill-bar"><div class="skill-bar-top"><strong>Shopify / DTC</strong><span>Proficient</span></div><div class="bar-track"><div class="bar-fill" data-w="75"></div></div></div>
+    </div>
+    <div class="skill-group">
+      <h4>Growth & Analytics</h4>
+      <div class="skill-bar"><div class="skill-bar-top"><strong>Amazon PPC / Ads</strong><span>Expert</span></div><div class="bar-track"><div class="bar-fill" data-w="92"></div></div></div>
+      <div class="skill-bar"><div class="skill-bar-top"><strong>Helium 10</strong><span>Advanced</span></div><div class="bar-track"><div class="bar-fill" data-w="86"></div></div></div>
+      <div class="skill-bar"><div class="skill-bar-top"><strong>Data Analytics</strong><span>Advanced</span></div><div class="bar-track"><div class="bar-fill" data-w="83"></div></div></div>
+      <div class="skill-bar"><div class="skill-bar-top"><strong>Google Apps Script / AI</strong><span>Advanced</span></div><div class="bar-track"><div class="bar-fill" data-w="80"></div></div></div>
+      <div class="skill-bar"><div class="skill-bar-top"><strong>A+ Content / SEO</strong><span>Expert</span></div><div class="bar-track"><div class="bar-fill" data-w="90"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact" class="section-wrap">
+  <div class="section-label">Contact</div>
+  <h2>Let's work together</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Open to senior-level opportunities</h3>
+      <p>Currently targeting Head of E-Commerce and Marketplace Director roles. Also available for strategic consulting engagements.</p>
+      <a class="contact-link" href="mailto:ashishk.kumar0607@gmail.com">
+        <div class="contact-link-icon">✉️</div>
+        ashishk.kumar0607@gmail.com
+      </a>
+      <a class="contact-link" href="tel:+917011685303">
+        <div class="contact-link-icon">📞</div>
+        +91 7011685303
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/ashish-kumar-ecommerce-executive" target="_blank">
+        <div class="contact-link-icon" style="font-size:12px; font-weight:600; color: var(--accent);">in</div>
+        linkedin.com/in/ashish-kumar-ecommerce-executive
+      </a>
+      <a class="contact-link" href="#">
+        <div class="contact-link-icon">📍</div>
+        Delhi, India · Open to Relocation
+      </a>
+    </div>
+    <div class="contact-card">
+      <h4>Looking for an E-Commerce Leader?</h4>
+      <p>Whether you're scaling on Amazon, entering new international markets, or need someone who bridges operations and growth strategy — let's connect.</p>
+      <a class="btn btn-white" href="mailto:ashishk.kumar0607@gmail.com">Send a Message</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Ashish Kumar</span>
+  <span>Delhi, India · Open to Global Opportunities</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.w + '%';
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  const skillsSection = document.querySelector('#skills');
+  if (skillsSection) observer.observe(skillsSection);
+</script>
+
+</body>
+</html>
